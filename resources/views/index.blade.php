@@ -8,70 +8,7 @@
 </head> 
 <body>
 
-<!-- BARRA SUPERIOR -->
-<div class="top-info">
-    <div class="top-left"></div>
-    <div class="top-right">
-        <a href="{{ route('register') }}">Registrarse</a>
-        <a href="{{ route('login') }}">Iniciar sesión</a>
-    </div>
-</div>
-
-<!-- HEADER -->
-
-
-<!-- HEADER -->
-<header class="topbar">
-    <div class="logo">
-        <a href="{{ route('inicio') }}">
-            <img src="{{ asset('img/logo.png') }}" alt="Logo Compured">
-        </a>
-    </div>
-
-    <form action="{{ route('buscar') }}" method="GET" class="topbar-search">
-        <select name="categoria_filtro">
-            <option value="">Categorías</option>
-            <option value="Accesorio">Accesorios</option>
-            <option value="Computadora">Computadoras</option>
-            <option value="Laptop">Laptops</option>
-            <option value="Redes">Redes / Conectividad</option>
-            <option value="Case">Case</option>
-            <option value="Fuente">Fuentes para Case</option>
-            <option value="Cooler">Coolers/CPU</option>
-            <option value="Procesador">CPU - Procesadores</option>
-            <option value="Disco Duro Externo">Discos Duros Externos</option>
-            <option value="Disco Duro Interno">Discos Duros Internos</option>
-            <option value="Disco Solido">Discos Sólidos</option>
-            <option value="Impresora">Impresoras</option>
-            <option value="Memoria Flash">Memorias Flash</option>
-            <option value="Memoria RAM">Memorias RAM</option>
-            <option value="Monitor">Monitores</option>
-            <option value="Placa Madre">Placas Madre</option>
-            <option value="Mouse">Mouse</option>
-            <option value="Tablet">Tablets</option>
-            <option value="Tarjeta Video">Tarjetas de Video</option>
-            <option value="Teclado">Teclados</option>
-            <option value="UPS">UPS</option>
-        </select>
-        <input type="text" name="buscar" placeholder="Buscar productos...">
-        <button type="submit"><i class="fas fa-search"></i></button>
-    </form>
-
-    <div class="topbar-icons">
-        <a href="{{ route('carrito') }}" class="topbar-icon">
-            <span><i class="fas fa-shopping-cart"></i></span>
-            <span>Carrito</span>
-        </a>
-        <button onclick="toggleDarkMode()" class="topbar-icon">
-            <span><i class="fas fa-moon"></i></span>
-            <span>Oscuro</span>
-        </button>
-        <a href="{{ route('login') }}" class="topbar-icon">
-            <span><i class="fas fa-user"></i></span>
-            <span>Mi cuenta</span>
-        </a>
-    </div>
-</header>
+<x-tienda-header />
 
 
 <!-- BANNER -->
@@ -136,13 +73,13 @@
                     <a href="{{ route('producto', $producto->id) }}" class="nombre-valorado">{{ $producto->nombre }}</a>
                     <p class="precio-valorado">S/ {{ $producto->precio }}</p>
                     <div class="card-iconos">
-                        <button class="icono-btn" title="Agregar al carrito" ...>
+                        <button class="icono-btn" title="Agregar al carrito" onclick="agregarCarrito('{{ $producto->nombre }}', {{ $producto->precio }}, '{{ $producto->imagen }}')">
                             <i class="fas fa-cart-plus"></i>
                         </button>
-                        <button class="icono-btn" title="Vista rápida" ...>
+                        <button class="icono-btn" title="Vista rápida" onclick="vistaRapida('{{ $producto->nombre }}', {{ $producto->precio }}, '{{ $producto->imagen }}', '{{ addslashes($producto->descripcion) }}', {{ $producto->id }})">
                             <i class="fas fa-eye"></i>
                         </button>
-                        <a href="https://wa.me/..." class="icono-btn" ...>
+                        <a href="https://wa.me/960900386" class="icono-btn" target="_blank">
                             <i class="fab fa-whatsapp"></i>
                         </a>
                     </div>
@@ -177,45 +114,7 @@
 
 </section>
 
-<!-- FOOTER -->
-<footer class="footer">
-    <div class="footer-grid">
-        <div class="footer-col">
-            <h4>Compured Perú</h4>
-            <p>eCommerce que vende y promociona productos tecnológicos para toda persona, respaldados por una empresa.</p>
-            <div class="footer-redes">
-                <a href="https://www.facebook.com/" target="_blank">Facebook</a>
-                <a href="https://twitter.com/" target="_blank">Twitter</a>
-                <a href="https://wa.me/960900386" target="_blank">WhatsApp</a>
-            </div>
-        </div>
-        <div class="footer-col">
-            <h4>Enlaces</h4>
-            <ul>
-                <li><a href="{{ route('inicio') }}">Home</a></li>
-                <li><a href="#">Sobre nosotros</a></li>
-                <li><a href="#">Términos y condiciones</a></li>
-                <li><a href="#">Contacto</a></li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h4>Últimas categorías</h4>
-            <ul>
-                <li><a href="{{ route('categoria', 'Accesorio') }}">Accesorios</a></li>
-                <li><a href="{{ route('categoria', 'Computadora') }}">Computadoras</a></li>
-                <li><a href="{{ route('categoria', 'Laptop') }}">Laptops</a></li>
-                <li><a href="{{ route('categoria', 'Redes') }}">Redes / Conectividad</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>© 2026 Compured Perú — Todos los derechos reservados</p>
-    </div>
-</footer>
-
-<a href="https://wa.me/960900386" class="whatsapp" target="_blank">
-    <i class="fab fa-whatsapp"></i>
-</a>
+<x-tienda-footer />
 
 <script src="{{ asset('js/carrito.js') }}"></script>
 
